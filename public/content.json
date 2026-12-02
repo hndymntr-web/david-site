@@ -41,7 +41,16 @@
     "הגנה על רהיטים ורצפה",
     "ניקיון בסוף העבודה"
    ],
-   "photos": []
+   "photos": [
+    {
+     "s": "/images/wall-before.jpg",
+     "c": "לפני"
+    },
+    {
+     "s": "/images/wall-after.jpg",
+     "c": "אחרי"
+    }
+   ]
   },
   {
    "id": "drywall",
@@ -55,7 +64,20 @@
     "בניית גומחות וארונות בנויים",
     "גימור וצבע לפי הצורך"
    ],
-   "photos": []
+   "photos": [
+    {
+     "s": "/images/shed-before.jpg",
+     "c": "לפני"
+    },
+    {
+     "s": "/images/shed-during.jpg",
+     "c": "במהלך"
+    },
+    {
+     "s": "/images/shed-after.jpg",
+     "c": "אחרי"
+    }
+   ]
   },
   {
    "id": "cladding",
