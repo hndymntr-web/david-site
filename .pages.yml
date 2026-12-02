@@ -33,3 +33,32 @@ content:
           - { name: t, label: נושא, type: string }
           - { name: x, label: הטקסט, type: text }
           - { name: r, label: כוכבים (1-5), type: number }
+      - name: site
+        label: הגדרות האתר (טלפון, כותרות, צבעים)
+        type: object
+        fields:
+          - { name: phone, label: "טלפון (למשל 055-295-3906)", type: string }
+          - { name: pill, label: שורה קטנה מעל הכותרת, type: string }
+          - { name: h1a, label: כותרת ראשית – שורה 1, type: string }
+          - { name: h1b, label: כותרת ראשית – שורה 2 (מודגשת), type: string }
+          - { name: hp, label: טקסט מתחת לכותרת, type: text }
+          - { name: abt, label: כותרת "אודות", type: string }
+          - { name: abl, label: טקסט "אודות", type: text }
+          - { name: c1, label: "צבע ראשי (למשל #0b7fa8)", type: string }
+          - { name: c2, label: "צבע משני (למשל #4fd1a5)", type: string }
+          - { name: c3, label: "כחול (למשל #2b6be0)", type: string }
+          - { name: c4, label: "כחול כהה (למשל #1d4aa0)", type: string }
+      - name: why
+        label: "למה לבחור בי"
+        type: object
+        list: true
+        fields:
+          - { name: t, label: כותרת, type: string }
+          - { name: d, label: טקסט, type: text }
+      - name: steps
+        label: "איך זה עובד (בדפי השירות)"
+        type: object
+        list: true
+        fields:
+          - { name: t, label: כותרת, type: string }
+          - { name: d, label: טקסט, type: text }
