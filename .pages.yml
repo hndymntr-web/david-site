@@ -1,1 +1,35 @@
-pages-yml.txt
+media:
+  input: public/images
+  output: /images
+content:
+  - name: site
+    label: תוכן האתר
+    type: file
+    path: public/content.json
+    format: json
+    fields:
+      - name: services
+        label: שירותים
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "מזהה (לא לשנות!)", type: string }
+          - { name: t, label: כותרת, type: string }
+          - { name: s, label: תיאור קצר, type: string }
+          - { name: d, label: תיאור מלא, type: text }
+          - { name: inc, label: מה כלול, type: string, list: true }
+          - name: photos
+            label: תמונות מעבודות
+            type: object
+            list: true
+            fields:
+              - { name: s, label: תמונה, type: image }
+              - { name: c, label: כיתוב, type: string }
+      - name: reviews
+        label: חוות דעת
+        type: object
+        list: true
+        fields:
+          - { name: t, label: נושא, type: string }
+          - { name: x, label: הטקסט, type: text }
+          - { name: r, label: כוכבים (1-5), type: number }
