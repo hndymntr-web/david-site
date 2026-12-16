@@ -47,20 +47,17 @@ if (form) {
   });
   form.querySelector('button[type="submit"]').disabled = false;
 }
-// Accessible carousel: starts at the right, advances visually right, never moves keyboard focus.
-for(const region of document.querySelectorAll('.service-carousel')){
- const track=region.querySelector('.cards'), pause=region.querySelector('[data-slide="pause"]');
- const motion=matchMedia('(prefers-reduced-motion: reduce)');let stopped=false, hovering=false, focused=false;
- const reduced=()=>motion.matches||document.documentElement.classList.contains('a11y-motion');
- const max=()=>Math.max(0,track.scrollWidth-track.clientWidth);
- const step=()=> (track.querySelector('.service')?.getBoundingClientRect().width||track.clientWidth)+18;
- function move(sign){const target=track.scrollLeft+sign*step();track.scrollTo({left:target>max()+2?0:target< -2?max():Math.max(0,Math.min(max(),target)),behavior:reduced()?'instant':'smooth'});}
- function stop(){stopped=true;pause.setAttribute('aria-pressed','true');pause.textContent='הפעלת גלילה';}
- pause.addEventListener('click',()=>{if(stopped){stopped=false;pause.setAttribute('aria-pressed','false');pause.textContent='השהיית גלילה';}else stop();});
- region.querySelector('[data-slide="right"]').addEventListener('click',()=>{stop();move(1);});
- region.querySelector('[data-slide="left"]').addEventListener('click',()=>{stop();move(-1);});
- region.addEventListener('pointerenter',()=>hovering=true);region.addEventListener('pointerleave',()=>hovering=false);
- region.addEventListener('focusin',()=>focused=true);region.addEventListener('focusout',e=>{focused=region.contains(e.relatedTarget);});
- track.addEventListener('pointerdown',stop,{passive:true});
- setInterval(()=>{if(!stopped&&!hovering&&!focused&&!reduced()&&!document.hidden&&max()>2){if(track.scrollLeft<=3)track.scrollTo({left:max(),behavior:'instant'});else move(-1);}},4500);
+// Local service search; no requests or stored search terms.
+const side = document.querySelector('.side-menu');
+const search = document.querySelector('#service-search');
+const results = [...document.querySelectorAll('#service-results a')];
+function filterServices(){
+ const terms = (search?.value || '').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+ let count=0;
+ for(const a of results){const match=terms.every(t=>a.dataset.search.toLocaleLowerCase().includes(t)); a.hidden=!match; if(match) count++;}
+ const status=document.querySelector('#search-status'); if(status) status.textContent=terms.length ? (count ? `נמצאו ${count} שירותים` : 'לא נמצאו שירותים. נסו מילה אחרת.') : '';
 }
+search?.addEventListener('input',filterServices);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side?.open){side.open=false;side.querySelector('summary').focus();}});
+document.addEventListener('click',e=>{if(side?.open&&!side.contains(e.target))side.open=false;});
+side?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{side.open=false;}));
