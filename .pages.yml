@@ -1,64 +1,493 @@
 media:
+- name: images
+  label: תמונות
   input: public/images
   output: /images
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  rename: random
+  maxsize: 8MB
+- name: videos
+  label: סרטונים
+  input: public/videos
+  output: /videos
+  extensions:
+  - mp4
+  - webm
+  rename: random
+  maxsize: 20MB
 content:
-  - name: site
-    label: תוכן האתר
-    type: file
-    path: public/content.json
-    format: json
+- name: home
+  label: דף הבית ופרטי קשר
+  type: file
+  path: editor/home.json
+  format: json
+  operations: false
+  fields:
+  - name: phone
+    label: מספר טלפון ווואטסאפ
+    type: string
+    pattern:
+      regex: ^0[0-9 -]{8,13}$
+      message: יש להזין מספר ישראלי שמתחיל ב-0
+  - name: pill
+    label: שורה מעל הכותרת
+    type: string
+  - name: h1a
+    label: כותרת ראשית
+    type: string
+  - name: h1b
+    label: המשך הכותרת
+    type: string
+  - name: hp
+    label: טקסט פתיחה
+    type: text
+  - name: hero
+    label: תמונת פתיחה
+    type: image
+    options:
+      media: images
+  - name: hero_caption
+    label: כיתוב התמונה
+    type: string
+  - name: abt
+    label: כותרת אודות
+    type: string
+  - name: abl
+    label: על העסק
+    type: text
+  - name: areas
+    label: אזורי שירות
+    type: string
+- name: projects
+  label: עבודות לפני ואחרי
+  type: file
+  path: editor/projects.json
+  format: json
+  operations: false
+  fields:
+  - name: pairs
+    label: עבודות שבוצעו בפועל
+    type: object
+    list: true
     fields:
-      - name: services
-        label: שירותים
-        type: object
-        list: true
-        fields:
-          - { name: id, label: "מזהה (לא לשנות!)", type: string }
-          - { name: t, label: כותרת, type: string }
-          - { name: s, label: תיאור קצר, type: string }
-          - { name: d, label: תיאור מלא, type: text }
-          - { name: inc, label: מה כלול, type: string, list: true }
-          - name: photos
-            label: תמונות מעבודות
-            type: object
-            list: true
-            fields:
-              - { name: s, label: תמונה, type: image }
-              - { name: c, label: כיתוב, type: string }
-      - name: reviews
-        label: חוות דעת
-        type: object
-        list: true
-        fields:
-          - { name: t, label: נושא, type: string }
-          - { name: x, label: הטקסט, type: text }
-          - { name: r, label: כוכבים (1-5), type: number }
-      - name: site
-        label: הגדרות האתר (טלפון, כותרות, צבעים)
-        type: object
-        fields:
-          - { name: phone, label: "טלפון (למשל 055-295-3906)", type: string }
-          - { name: pill, label: שורה קטנה מעל הכותרת, type: string }
-          - { name: h1a, label: כותרת ראשית – שורה 1, type: string }
-          - { name: h1b, label: כותרת ראשית – שורה 2 (מודגשת), type: string }
-          - { name: hp, label: טקסט מתחת לכותרת, type: text }
-          - { name: abt, label: כותרת "אודות", type: string }
-          - { name: abl, label: טקסט "אודות", type: text }
-          - { name: c1, label: "צבע ראשי (למשל #0b7fa8)", type: string }
-          - { name: c2, label: "צבע משני (למשל #4fd1a5)", type: string }
-          - { name: c3, label: "כחול (למשל #2b6be0)", type: string }
-          - { name: c4, label: "כחול כהה (למשל #1d4aa0)", type: string }
-      - name: why
-        label: "למה לבחור בי"
-        type: object
-        list: true
-        fields:
-          - { name: t, label: כותרת, type: string }
-          - { name: d, label: טקסט, type: text }
-      - name: steps
-        label: "איך זה עובד (בדפי השירות)"
-        type: object
-        list: true
-        fields:
-          - { name: t, label: כותרת, type: string }
-          - { name: d, label: טקסט, type: text }
+    - name: title
+      label: שם העבודה
+      type: string
+    - name: before
+      label: תמונה לפני
+      type: image
+      options:
+        media: images
+    - name: after
+      label: תמונה אחרי
+      type: image
+      options:
+        media: images
+- name: videos
+  label: סרטונים בדף הבית
+  type: file
+  path: editor/videos.json
+  format: json
+  operations: false
+  fields:
+  - name: videos
+    label: סרטונים
+    type: object
+    list: true
+    fields:
+    - name: title
+      label: שם הסרטון
+      type: string
+    - name: file
+      label: העלאת סרטון
+      type: file
+      options:
+        media: videos
+        extensions:
+        - mp4
+        - webm
+    - name: poster
+      label: תמונת תצוגה
+      type: image
+      options:
+        media: images
+- name: services
+  label: השירותים שלי
+  type: group
+  items:
+  - name: repairs
+    label: תיקונים והתקנות לבית
+    type: file
+    path: editor/repairs.json
+    format: json
+    operations: false
+    fields:
+    - name: visible
+      label: הצגת השירות באתר
+      type: boolean
+    - name: cover
+      label: תמונת הקטגוריה
+      type: image
+      options:
+        media: images
+    - name: t
+      label: שם השירות
+      type: string
+    - name: s
+      label: תיאור קצר
+      type: string
+    - name: d
+      label: תיאור מלא
+      type: text
+    - name: inc
+      label: מה כלול
+      type: string
+      list: true
+    - name: photos
+      label: תמונות מעבודות שבוצעו
+      type: object
+      list: true
+      fields:
+      - name: s
+        label: תמונה
+        type: image
+        options:
+          media: images
+      - name: c
+        label: תיאור התמונה
+        type: string
+    - name: videos
+      label: סרטוני עבודה
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: שם הסרטון
+        type: string
+      - name: file
+        label: סרטון
+        type: file
+        options:
+          media: videos
+          extensions:
+          - mp4
+          - webm
+      - name: poster
+        label: תמונת תצוגה
+        type: image
+        options:
+          media: images
+  - name: carpentry
+    label: נגרות והרכבת רהיטים
+    type: file
+    path: editor/carpentry.json
+    format: json
+    operations: false
+    fields:
+    - name: visible
+      label: הצגת השירות באתר
+      type: boolean
+    - name: cover
+      label: תמונת הקטגוריה
+      type: image
+      options:
+        media: images
+    - name: t
+      label: שם השירות
+      type: string
+    - name: s
+      label: תיאור קצר
+      type: string
+    - name: d
+      label: תיאור מלא
+      type: text
+    - name: inc
+      label: מה כלול
+      type: string
+      list: true
+    - name: photos
+      label: תמונות מעבודות שבוצעו
+      type: object
+      list: true
+      fields:
+      - name: s
+        label: תמונה
+        type: image
+        options:
+          media: images
+      - name: c
+        label: תיאור התמונה
+        type: string
+    - name: videos
+      label: סרטוני עבודה
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: שם הסרטון
+        type: string
+      - name: file
+        label: סרטון
+        type: file
+        options:
+          media: videos
+          extensions:
+          - mp4
+          - webm
+      - name: poster
+        label: תמונת תצוגה
+        type: image
+        options:
+          media: images
+  - name: painting
+    label: צביעה ושפכטל
+    type: file
+    path: editor/painting.json
+    format: json
+    operations: false
+    fields:
+    - name: visible
+      label: הצגת השירות באתר
+      type: boolean
+    - name: cover
+      label: תמונת הקטגוריה
+      type: image
+      options:
+        media: images
+    - name: t
+      label: שם השירות
+      type: string
+    - name: s
+      label: תיאור קצר
+      type: string
+    - name: d
+      label: תיאור מלא
+      type: text
+    - name: inc
+      label: מה כלול
+      type: string
+      list: true
+    - name: photos
+      label: תמונות מעבודות שבוצעו
+      type: object
+      list: true
+      fields:
+      - name: s
+        label: תמונה
+        type: image
+        options:
+          media: images
+      - name: c
+        label: תיאור התמונה
+        type: string
+    - name: videos
+      label: סרטוני עבודה
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: שם הסרטון
+        type: string
+      - name: file
+        label: סרטון
+        type: file
+        options:
+          media: videos
+          extensions:
+          - mp4
+          - webm
+      - name: poster
+        label: תמונת תצוגה
+        type: image
+        options:
+          media: images
+  - name: drywall
+    label: בנייה קלה, פאנלים ומחיצות
+    type: file
+    path: editor/drywall.json
+    format: json
+    operations: false
+    fields:
+    - name: visible
+      label: הצגת השירות באתר
+      type: boolean
+    - name: cover
+      label: תמונת הקטגוריה
+      type: image
+      options:
+        media: images
+    - name: t
+      label: שם השירות
+      type: string
+    - name: s
+      label: תיאור קצר
+      type: string
+    - name: d
+      label: תיאור מלא
+      type: text
+    - name: inc
+      label: מה כלול
+      type: string
+      list: true
+    - name: photos
+      label: תמונות מעבודות שבוצעו
+      type: object
+      list: true
+      fields:
+      - name: s
+        label: תמונה
+        type: image
+        options:
+          media: images
+      - name: c
+        label: תיאור התמונה
+        type: string
+    - name: videos
+      label: סרטוני עבודה
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: שם הסרטון
+        type: string
+      - name: file
+        label: סרטון
+        type: file
+        options:
+          media: videos
+          extensions:
+          - mp4
+          - webm
+      - name: poster
+        label: תמונת תצוגה
+        type: image
+        options:
+          media: images
+  - name: cladding
+    label: חיפויים ועבודות גמר
+    type: file
+    path: editor/cladding.json
+    format: json
+    operations: false
+    fields:
+    - name: visible
+      label: הצגת השירות באתר
+      type: boolean
+    - name: cover
+      label: תמונת הקטגוריה
+      type: image
+      options:
+        media: images
+    - name: t
+      label: שם השירות
+      type: string
+    - name: s
+      label: תיאור קצר
+      type: string
+    - name: d
+      label: תיאור מלא
+      type: text
+    - name: inc
+      label: מה כלול
+      type: string
+      list: true
+    - name: photos
+      label: תמונות מעבודות שבוצעו
+      type: object
+      list: true
+      fields:
+      - name: s
+        label: תמונה
+        type: image
+        options:
+          media: images
+      - name: c
+        label: תיאור התמונה
+        type: string
+    - name: videos
+      label: סרטוני עבודה
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: שם הסרטון
+        type: string
+      - name: file
+        label: סרטון
+        type: file
+        options:
+          media: videos
+          extensions:
+          - mp4
+          - webm
+      - name: poster
+        label: תמונת תצוגה
+        type: image
+        options:
+          media: images
+  - name: maintenance
+    label: תחזוקה כללית לבית
+    type: file
+    path: editor/maintenance.json
+    format: json
+    operations: false
+    fields:
+    - name: visible
+      label: הצגת השירות באתר
+      type: boolean
+    - name: cover
+      label: תמונת הקטגוריה
+      type: image
+      options:
+        media: images
+    - name: t
+      label: שם השירות
+      type: string
+    - name: s
+      label: תיאור קצר
+      type: string
+    - name: d
+      label: תיאור מלא
+      type: text
+    - name: inc
+      label: מה כלול
+      type: string
+      list: true
+    - name: photos
+      label: תמונות מעבודות שבוצעו
+      type: object
+      list: true
+      fields:
+      - name: s
+        label: תמונה
+        type: image
+        options:
+          media: images
+      - name: c
+        label: תיאור התמונה
+        type: string
+    - name: videos
+      label: סרטוני עבודה
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: שם הסרטון
+        type: string
+      - name: file
+        label: סרטון
+        type: file
+        options:
+          media: videos
+          extensions:
+          - mp4
+          - webm
+      - name: poster
+        label: תמונת תצוגה
+        type: image
+        options:
+          media: images
