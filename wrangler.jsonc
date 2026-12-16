@@ -1,5 +1,8 @@
 {
-  "name": "david-pitronot",
+  "name": "david-site",
   "compatibility_date": "2026-01-01",
-  "assets": { "directory": "./public" }
+  "assets": {
+    "directory": "./public"
+  },
+  "previews": {}
 }
