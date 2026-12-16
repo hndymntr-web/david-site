@@ -1,0 +1,14 @@
+{
+  "videos": [
+    {
+      "title": "לפני העבודה",
+      "file": "/videos/before.mp4",
+      "poster": "/images/video-before.jpg"
+    },
+    {
+      "title": "אחרי העבודה",
+      "file": "/videos/after.mp4",
+      "poster": "/images/video-after.jpg"
+    }
+  ]
+}

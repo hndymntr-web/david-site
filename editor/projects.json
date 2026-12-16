@@ -1,0 +1,14 @@
+{
+  "pairs": [
+    {
+      "title": "צביעה ושפכטל",
+      "before": "/images/wall-before.jpg",
+      "after": "/images/wall-after.jpg"
+    },
+    {
+      "title": "בנייה קלה",
+      "before": "/images/shed-before.jpg",
+      "after": "/images/shed-after.jpg"
+    }
+  ]
+}
