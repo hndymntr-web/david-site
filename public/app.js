@@ -1,16 +1,4 @@
 'use strict';
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('#primary-nav');
-function setMenu(open) {
-  if (!nav || !menu) return;
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-  menu.setAttribute('aria-label', open ? 'סגירת תפריט' : 'פתיחת תפריט');
-}
-menu?.addEventListener('click', () => setMenu(!nav?.classList.contains('open')));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav?.classList.contains('open')) { setMenu(false); menu?.focus(); } });
-nav?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-document.addEventListener('click', e => { if (nav?.classList.contains('open') && !nav.contains(e.target) && !menu?.contains(e.target)) setMenu(false); });
 document.querySelectorAll('.range').forEach(range => {
   const after = range.closest('article')?.querySelector('.after');
   function update() { const value = Number(range.value); if(after) after.style.clipPath = `inset(0 0 0 ${100-value}%)`; range.setAttribute('aria-valuetext', `${value}% אחרי העבודה`); }
@@ -61,3 +49,6 @@ search?.addEventListener('input',filterServices);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side?.open){side.open=false;side.querySelector('summary').focus();}});
 document.addEventListener('click',e=>{if(side?.open&&!side.contains(e.target))side.open=false;});
 side?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{side.open=false;}));
+
+side?.querySelector('.side-close')?.addEventListener('click',()=>{side.open=false;side.querySelector('summary').focus();});
+side?.addEventListener('toggle',()=>{document.body.classList.toggle('service-menu-open',side.open);side.querySelector('summary').setAttribute('aria-label',side.open?'סגירת תפריט שירותים':'פתיחת תפריט שירותים');});

@@ -243,10 +243,10 @@ content:
         type: image
         options:
           media: images
-  - name: painting
-    label: צביעה ושפכטל
+  - name: appliances
+    label: תיקון מוצרי חשמל ביתיים
     type: file
-    path: editor/painting.json
+    path: editor/appliances.json
     format: json
     operations: false
     fields:
@@ -371,68 +371,6 @@ content:
     label: חיפויים ועבודות גמר
     type: file
     path: editor/cladding.json
-    format: json
-    operations: false
-    fields:
-    - name: visible
-      label: הצגת השירות באתר
-      type: boolean
-    - name: cover
-      label: תמונת הקטגוריה
-      type: image
-      options:
-        media: images
-    - name: t
-      label: שם השירות
-      type: string
-    - name: s
-      label: תיאור קצר
-      type: string
-    - name: d
-      label: תיאור מלא
-      type: text
-    - name: inc
-      label: מה כלול
-      type: string
-      list: true
-    - name: photos
-      label: תמונות מעבודות שבוצעו
-      type: object
-      list: true
-      fields:
-      - name: s
-        label: תמונה
-        type: image
-        options:
-          media: images
-      - name: c
-        label: תיאור התמונה
-        type: string
-    - name: videos
-      label: סרטוני עבודה
-      type: object
-      list: true
-      fields:
-      - name: title
-        label: שם הסרטון
-        type: string
-      - name: file
-        label: סרטון
-        type: file
-        options:
-          media: videos
-          extensions:
-          - mp4
-          - webm
-      - name: poster
-        label: תמונת תצוגה
-        type: image
-        options:
-          media: images
-  - name: maintenance
-    label: תחזוקה כללית לבית
-    type: file
-    path: editor/maintenance.json
     format: json
     operations: false
     fields:
