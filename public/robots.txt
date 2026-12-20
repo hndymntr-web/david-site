@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://david-site.hndymntr.workers.dev/sitemap.xml
