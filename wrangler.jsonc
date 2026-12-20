@@ -1,8 +1,10 @@
 {
+  // שם ה־Worker הקיים בחשבון ה־Cloudflare המחובר.
+  // האתר החי. פריסה: wrangler deploy או GitHub Actions.
   "name": "david-site",
   "compatibility_date": "2026-01-01",
   "assets": {
-    "directory": "./public"
-  },
-  "previews": {}
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
 }
