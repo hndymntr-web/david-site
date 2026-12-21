@@ -108,16 +108,16 @@ def img_tag(key, alt, sizes="(max-width: 700px) 100vw, 640px", eager=False, cls=
 
 # ---------------------------------------------------------------- מבנה עמוד
 NAV = [
-    ("index.html", "דף הבית"),
-    ("repairs.html", "שירותים"),
-    ("gallery.html", "עבודות"),
-    ("index.html#faq", "שאלות נפוצות"),
-    ("index.html#quote", "הצעת מחיר"),
+    ("", "דף הבית"),
+    ("repairs", "שירותים"),
+    ("gallery", "עבודות"),
+    ("#faq", "שאלות נפוצות"),
+    ("#quote", "הצעת מחיר"),
 ]
 
 
 def head(title, description, path, extra_schema=None):
-    url = BASE_URL + ("/" if path == "index.html" else "/" + path)
+    url = BASE_URL + ("/" if path == "index.html" else "/" + path.removesuffix(".html"))
     schema = {
         "@context": "https://schema.org",
         "@type": "HomeAndConstructionBusiness",
@@ -191,21 +191,21 @@ else if(window.matchMedia('(prefers-color-scheme: dark)').matches){{document.doc
 def header(current):
     nav_items = ""
     for href, label in NAV:
-        current_attr = ' aria-current="page"' if href == current else ""
+        current_attr = ' aria-current="page"' if href == current.removesuffix('.html').replace('index','') else ""
         nav_items += f'<li><a href="/{href}"{current_attr}>{label}</a></li>'
     drawer_items = ""
     for href, label in NAV:
-        current_attr = ' aria-current="page"' if href == current else ""
+        current_attr = ' aria-current="page"' if href == current.removesuffix('.html').replace('index','') else ""
         drawer_items += f'<li><a href="/{href}"{current_attr}>{label}</a></li>'
     for s in SERVICES:
         current_attr = ' aria-current="page"' if s["id"] + ".html" == current else ""
         drawer_items += (
-            f'<li><a href="/{s["id"]}.html"{current_attr}>{esc(s["title"])}</a></li>'
+            f'<li><a href="/{s["id"]}"{current_attr}>{esc(s["title"])}</a></li>'
         )
     return f"""
 <header class="site-header">
   <div class="wrap header-in">
-    <a class="brand" href="/index.html" aria-label="{esc(SITE['brand'])} - דף הבית">
+    <a class="brand" href="/" aria-label="{esc(SITE['brand'])} - דף הבית">
       <img src="/images/logo-david-180.webp" srcset="/images/logo-david-180.webp 180w, /images/logo-david-360.webp 360w" sizes="104px" alt="דוד - פתרונות לבית" width="69" height="56">
       <span class="brand-text"><strong>דוד הנדימן</strong><span>פתרונות לבית · {esc(SITE['areaShort'])}</span></span>
     </a>
@@ -227,7 +227,7 @@ def header(current):
 <div class="drawer-backdrop" aria-hidden="true"></div>
 <div class="drawer" id="drawer" hidden role="dialog" aria-modal="true" aria-label="תפריט ניווט">
   <div class="drawer-head">
-    <a class="brand" href="/index.html"><img src="/images/logo-david-180.webp" srcset="/images/logo-david-180.webp 180w, /images/logo-david-360.webp 360w" sizes="104px" alt="דוד - פתרונות לבית" width="69" height="56">
+    <a class="brand" href="/"><img src="/images/logo-david-180.webp" srcset="/images/logo-david-180.webp 180w, /images/logo-david-360.webp 360w" sizes="104px" alt="דוד - פתרונות לבית" width="69" height="56">
       <span class="brand-text"><strong>דוד הנדימן</strong><span>פתרונות לבית</span></span></a>
     <button class="icon-btn" type="button" data-menu-close aria-label="סגירת תפריט">{icon('x')}</button>
   </div>
@@ -253,14 +253,14 @@ def header(current):
     <span class="controls"><button type="button" data-a11y-toggle="data-underline" data-a11y-value="on" aria-pressed="false">הפעלה</button></span></div>
   <div class="a11y-row"><span>הפחתת תנועה</span>
     <span class="controls"><button type="button" data-a11y-toggle="data-motion" data-a11y-value="reduced" aria-pressed="false">הפעלה</button></span></div>
-  <p class="form-note">ההעדפות נשמרות במכשיר שלכם בלבד. <a href="/accessibility.html">הצהרת הנגישות</a></p>
+  <p class="form-note">ההעדפות נשמרות במכשיר שלכם בלבד. <a href="/accessibility">הצהרת הנגישות</a></p>
 </div>
 """
 
 
 def footer():
     service_links = "".join(
-        f'<li><a href="/{s["id"]}.html">{esc(s["title"])}</a></li>' for s in SERVICES
+        f'<li><a href="/{s["id"]}">{esc(s["title"])}</a></li>' for s in SERVICES
     )
     return f"""
 <footer class="site-footer">
@@ -275,7 +275,7 @@ def footer():
     </div>
     <nav aria-label="שירותים">
       <h3>השירותים</h3>
-      <ul>{service_links}<li><a href="/gallery.html">עבודות שבוצעו</a></li></ul>
+      <ul>{service_links}<li><a href="/gallery">עבודות שבוצעו</a></li></ul>
     </nav>
     <div>
       <h3>יצירת קשר</h3>
@@ -290,9 +290,9 @@ def footer():
   <div class="wrap footer-bottom">
     <span>© <span data-year>2026</span> {esc(SITE['brand'])}. כל הזכויות שמורות.</span>
     <span>
-      <a href="/privacy.html">מדיניות פרטיות</a> ·
-      <a href="/terms.html">תנאי שימוש</a> ·
-      <a href="/accessibility.html">הצהרת נגישות</a>
+      <a href="/privacy">מדיניות פרטיות</a> ·
+      <a href="/terms">תנאי שימוש</a> ·
+      <a href="/accessibility">הצהרת נגישות</a>
     </span>
   </div>
 </footer>
@@ -329,9 +329,9 @@ def service_card(s):
     <article class="service-card reveal">
       {media}
       <div class="card-body">
-        <h3><a href="/{s['id']}.html">{esc(s['title'])}</a></h3>
+        <h3><a href="/{s['id']}">{esc(s['title'])}</a></h3>
         <p>{esc(s['short'])}</p>
-        <a class="card-link" href="/{s['id']}.html" aria-label="פרטים על {esc(s['title'])}">לפרטים והצעת מחיר {icon('arrow')}</a>
+        <a class="card-link" href="/{s['id']}" aria-label="פרטים על {esc(s['title'])}">לפרטים והצעת מחיר {icon('arrow')}</a>
       </div>
     </article>"""
 
@@ -427,7 +427,7 @@ def quote_section(selected=None):
       </div>
       <div class="consent">
         <input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-error">
-        <label for="f-consent">אני מאשר/ת שהפרטים יועברו בוואטסאפ לצורך מענה לפנייה, בהתאם ל<a href="/privacy.html">מדיניות הפרטיות</a>. <span class="req" aria-hidden="true">*</span></label>
+        <label for="f-consent">אני מאשר/ת שהפרטים יועברו בוואטסאפ לצורך מענה לפנייה, בהתאם ל<a href="/privacy">מדיניות הפרטיות</a>. <span class="req" aria-hidden="true">*</span></label>
       </div>
       <span class="error" id="f-consent-error"></span>
       <button class="btn btn-wa" type="submit">{icon('chat')}שליחה בוואטסאפ</button>
@@ -466,7 +466,7 @@ def home_page():
         for t, d in ((x["title"], x["text"]) for x in CONTENT["steps"])
     )
     search_items = "".join(
-        f'<li data-keywords="{esc(s["keywords"])}"><a id="search-{s["id"]}" href="/{s["id"]}.html" role="option">'
+        f'<li data-keywords="{esc(s["keywords"])}"><a id="search-{s["id"]}" href="/{s["id"]}" role="option">'
         f'{icon(s["icon"])}<span>{esc(s["title"])}<small>{esc(s["short"])}</small></span></a></li>'
         for s in SERVICES
     )
@@ -563,7 +563,7 @@ def home_page():
             <figure>{img_tag('wall-after', 'אותו קיר לאחר תיקון הסדק וצביעה', sizes='(max-width:700px) 50vw, 300px')}
               <figcaption>אחרי - תיקון וצבע</figcaption></figure>
           </div>
-          <p style="margin-top:1.2rem"><a class="card-link" href="/gallery.html">לכל העבודות והסרטונים {icon('arrow')}</a></p>
+          <p style="margin-top:1.2rem"><a class="card-link" href="/gallery">לכל העבודות והסרטונים {icon('arrow')}</a></p>
         </div>
       </div>
     </div>
@@ -682,7 +682,7 @@ def service_gallery(s):
         + slider
         + '<div class="cat-gallery' + wide + '" tabindex="0" '
         'aria-label="גלריית תמונות מהקטגוריה, אפשר לגלול לצדדים">' + figs + "</div>"
-        '<p class="cat-gallery-more"><a class="card-link" href="/gallery.html">'
+        '<p class="cat-gallery-more"><a class="card-link" href="/gallery">'
         "לכל העבודות והסרטונים " + icon("arrow") + "</a></p>"
         "</div></section>"
     )
@@ -693,7 +693,7 @@ def service_page(s):
     note_html = (f'<div class="note-box">{icon("info")}<span>{esc(s["note"])}</span></div>'
                  if s.get("note") else "")
     others = "".join(
-        f'<a href="/{o["id"]}.html">{icon(o["icon"])}{esc(o["title"])}</a>'
+        f'<a href="/{o["id"]}">{icon(o["icon"])}{esc(o["title"])}</a>'
         for o in SERVICES if o["id"] != s["id"]
     )
     schema = [
@@ -712,7 +712,7 @@ def service_page(s):
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "דף הבית", "item": BASE_URL + "/"},
                 {"@type": "ListItem", "position": 2, "name": s["title"],
-                 "item": f"{BASE_URL}/{s['id']}.html"},
+                 "item": f"{BASE_URL}/{s['id']}"},
             ],
         },
     ]
@@ -732,8 +732,8 @@ def service_page(s):
   <section class="page-hero" aria-labelledby="service-title">
     <div class="wrap page-hero-in">
       <nav class="breadcrumbs" aria-label="פירורי לחם">
-        <a href="/index.html">דף הבית</a><span aria-hidden="true">‹</span>
-        <a href="/index.html#services">שירותים</a><span aria-hidden="true">‹</span>
+        <a href="/">דף הבית</a><span aria-hidden="true">‹</span>
+        <a href="/#services">שירותים</a><span aria-hidden="true">‹</span>
         <span aria-current="page">{esc(s['title'])}</span>
       </nav>
       <h1 id="service-title">{esc(s['title'])}</h1>
@@ -800,7 +800,7 @@ def gallery_page():
   <section class="page-hero" aria-labelledby="gallery-title">
     <div class="wrap page-hero-in">
       <nav class="breadcrumbs" aria-label="פירורי לחם">
-        <a href="/index.html">דף הבית</a><span aria-hidden="true">‹</span>
+        <a href="/">דף הבית</a><span aria-hidden="true">‹</span>
         <span aria-current="page">עבודות שבוצעו</span>
       </nav>
       <h1 id="gallery-title">עבודות שבוצעו</h1>
@@ -932,7 +932,7 @@ def legal_page(filename, title, description, body_html):
   <section class="page-hero" aria-labelledby="legal-title">
     <div class="wrap page-hero-in">
       <nav class="breadcrumbs" aria-label="פירורי לחם">
-        <a href="/index.html">דף הבית</a><span aria-hidden="true">‹</span>
+        <a href="/">דף הבית</a><span aria-hidden="true">‹</span>
         <span aria-current="page">{esc(title)}</span>
       </nav>
       <h1 id="legal-title">{esc(title)}</h1>
@@ -1090,8 +1090,8 @@ def not_found_page():
       <p class="lead" style="margin-inline:auto">אולי הקישור ישן או שיש טעות בכתובת. אפשר לחזור לדף הבית, לעיין בשירותים או פשוט להתקשר.</p>
       <div class="hero-cta" style="justify-content:center">
         <a class="btn btn-call" href="tel:{PHONE_TEL}">{icon('phone')}חייגו <span class="phone-num" dir="ltr">{PHONE_DISPLAY}</span></a>
-        <a class="btn btn-ghost" href="/index.html">לדף הבית</a>
-        <a class="btn btn-ghost" href="/index.html#services">לכל השירותים</a>
+        <a class="btn btn-ghost" href="/">לדף הבית</a>
+        <a class="btn btn-ghost" href="/#services">לכל השירותים</a>
       </div>
     </div>
   </section>
@@ -1129,7 +1129,7 @@ def build():
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        loc = BASE_URL + ("/" if u == "index.html" else "/" + u)
+        loc = BASE_URL + ("/" if u == "index.html" else "/" + u.removesuffix(".html"))
         sitemap.append(f"  <url><loc>{loc}</loc></url>")
     sitemap.append("</urlset>")
     with open(os.path.join(PUBLIC, "sitemap.xml"), "w", encoding="utf-8") as f:
